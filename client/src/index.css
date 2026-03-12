@@ -1,9 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sora: 'Sora', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -43,39 +48,40 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  /* Luxury Gradient Theme - Warm Peachy to Lavender */
+  --primary: #6B21A8; /* Deep Plum */
+  --primary-foreground: #F3E8FF; /* Lavender */
+  --sidebar-primary: #8B5CF6; /* Purple */
+  --sidebar-primary-foreground: #F3E8FF; /* Lavender */
+  --chart-1: #FEE2D5; /* Peach */
+  --chart-2: #FBCFE8; /* Pink */
+  --chart-3: #F3E8FF; /* Lavender */
+  --chart-4: #D97706; /* Gold */
+  --chart-5: #6B21A8; /* Deep Plum */
+  --radius: 1.5rem;
+  --background: #FEFAF5; /* Off-white warm */
+  --foreground: #3F3F46; /* Dark gray */
+  --card: #FFFFFF; /* Pure white */
+  --card-foreground: #3F3F46; /* Dark gray */
+  --popover: #FFFFFF; /* Pure white */
+  --popover-foreground: #3F3F46; /* Dark gray */
+  --secondary: #FEE2D5; /* Peach */
+  --secondary-foreground: #6B21A8; /* Deep Plum */
+  --muted: #F3E8FF; /* Lavender */
+  --muted-foreground: #8B5CF6; /* Purple */
+  --accent: #D97706; /* Gold */
+  --accent-foreground: #FFFFFF; /* White */
+  --destructive: #DC2626; /* Red */
+  --destructive-foreground: #FFFFFF; /* White */
+  --border: #E5D4F1; /* Light Lavender */
+  --input: #F3E8FF; /* Lavender */
+  --ring: #8B5CF6; /* Purple */
+  --sidebar: #FEFAF5; /* Off-white warm */
+  --sidebar-foreground: #3F3F46; /* Dark gray */
+  --sidebar-accent: #FEE2D5; /* Peach */
+  --sidebar-accent-foreground: #6B21A8; /* Deep Plum */
+  --sidebar-border: #E5D4F1; /* Light Lavender */
+  --sidebar-ring: #8B5CF6; /* Purple */
 }
 
 .dark {
@@ -118,7 +124,10 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-poppins;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sora font-bold;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
