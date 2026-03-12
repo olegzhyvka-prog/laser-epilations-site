@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useLocation } from "wouter";
 
 /**
  * Header Component
@@ -12,6 +13,7 @@ import { useState } from "react";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [, navigate] = useLocation();
 
   const navItems = [
     { label: "Про нас", href: "#about" },
@@ -51,7 +53,7 @@ export default function Header() {
           <div className="hidden md:block">
             <Button
               className="bg-gradient-to-r from-[#6B21A8] to-[#8B5CF6] text-white hover:shadow-lg transition-all duration-300"
-              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => navigate("/booking")}
             >
               Записатися
             </Button>
@@ -83,7 +85,7 @@ export default function Header() {
               className="w-full bg-gradient-to-r from-[#6B21A8] to-[#8B5CF6] text-white mt-2"
               onClick={() => {
                 setMobileMenuOpen(false);
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                navigate("/booking");
               }}
             >
               Записатися
