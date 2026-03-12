@@ -76,7 +76,7 @@ export default function ContactSection() {
         {/* Content Grid */}
         <div className="grid md:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <div>
+          <div className="p-8 rounded-2xl border-2 border-[#E9D5FF] bg-white">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label className="block text-foreground font-poppins font-semibold mb-2">
