@@ -69,12 +69,7 @@ export default function ProcessSection() {
               <div key={index} className="relative">
                 {/* Card */}
                 <Card className="p-8 rounded-2xl border-0 shadow-lg bg-white h-full hover:shadow-xl transition-all duration-300">
-                  {/* Number Badge */}
-                  <div className="absolute -top-6 left-8 w-12 h-12 rounded-full bg-gradient-to-br from-[#FEE2D5] to-[#F3E8FF] flex items-center justify-center shadow-lg">
-                    <span className="text-primary font-sora font-bold text-lg">
-                      {step.number}
-                    </span>
-                  </div>
+
 
                   {/* Icon */}
                   <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center mb-6 mt-2">
