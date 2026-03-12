@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -17,18 +16,16 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    email: "",
-    message: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone || !formData.email) {
+    if (!formData.name || !formData.phone) {
       toast.error("Будь ласка, заповніть всі обов'язкові поля");
       return;
     }
     toast.success("Дякуємо! Ми скоро з вами зв'яжемося");
-    setFormData({ name: "", phone: "", email: "", message: "" });
+    setFormData({ name: "", phone: "" });
   };
 
   const contactInfo = [
@@ -111,34 +108,7 @@ export default function ContactSection() {
                 />
               </div>
 
-              <div>
-                <label className="block text-foreground font-poppins font-semibold mb-2">
-                  Email *
-                </label>
-                <Input
-                  type="email"
-                  placeholder="your@email.com"
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className="rounded-xl border-border bg-white"
-                />
-              </div>
 
-              <div>
-                <label className="block text-foreground font-poppins font-semibold mb-2">
-                  Повідомлення
-                </label>
-                <Textarea
-                  placeholder="Розкажіть нам про ваші потреби..."
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  className="rounded-xl border-border bg-white min-h-32"
-                />
-              </div>
 
               <Button
                 type="submit"
