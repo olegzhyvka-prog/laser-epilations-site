@@ -16,6 +16,8 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
+    email: "",
+    message: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -25,7 +27,7 @@ export default function ContactSection() {
       return;
     }
     toast.success("Дякуємо! Ми скоро з вами зв'яжемося");
-    setFormData({ name: "", phone: "" });
+    setFormData({ name: "", phone: "", email: "", message: "" });
   };
 
   const contactInfo = [
@@ -108,7 +110,35 @@ export default function ContactSection() {
                 />
               </div>
 
+              <div>
+                <label className="block text-foreground font-poppins font-semibold mb-2">
+                  Email
+                </label>
+                <Input
+                  type="email"
+                  placeholder="your@email.com"
+                  value={formData.email}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
+                  className="rounded-xl border-border bg-white"
+                />
+              </div>
 
+              <div>
+                <label className="block text-foreground font-poppins font-semibold mb-2">
+                  Повідомлення
+                </label>
+                <textarea
+                  placeholder="Ваше повідомлення..."
+                  value={formData.message}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-border bg-white p-3 font-poppins text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary"
+                  rows={4}
+                />
+              </div>
 
               <Button
                 type="submit"
